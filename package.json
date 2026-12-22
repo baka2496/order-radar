@@ -10,7 +10,7 @@
     "build": "next build",
     "build:netlify": "next build",
     "start": "next start",
-    "test": "npm run build && node --test tests/rendered-html.test.mjs",
+    "test": "npm run build && node --test tests/readme-facts.test.mjs tests/rendered-html.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate",
     "data:mobile": "node scripts/sync-enforcement-data.mjs"

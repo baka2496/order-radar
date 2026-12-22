@@ -20,3 +20,7 @@
 - Web：`npm test` 通過（6/6），production build 成功。
 - Mobile：TypeScript 檢查通過、Vitest 通過（8/8）、iOS bundle 匯出成功。
 - npm audit 仍回報根目錄 21 個與 Mobile 17 個相依套件弱點；未執行可能造成 breaking changes 的 `npm audit fix --force`。
+
+## 2026-12-23 README 筆數更正
+- README、`mobile/README.md` 與 GitHub 簡介的執法設備筆數由 1,849（2026-08-15 舊快照）改為 2,288，與 `mobile/assets/enforcement.json`（2026-08-26 快照）一致。
+- 新增 `tests/readme-facts.test.mjs`：README 筆數與快照檔不同時，`npm test` 會失敗。重跑 `npm run data:mobile` 後，請一併更新兩份 README 與 GitHub 簡介。
