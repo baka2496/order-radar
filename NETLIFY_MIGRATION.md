@@ -15,7 +15,8 @@
 - 資料庫遷移位於 `netlify/database/migrations/`，部署時套用。不要手動改已套用的遷移。
 - 本機執行資料庫相關功能需 Netlify 開發環境；純試算不需要資料庫。
 - `.netlify` 與 `.env*` 已排除 Git。不要提交連線字串或存取權杖。
-- Git 自動部署來源：`baka9881/order-radar` 的 `codex/expo-go-sdk54` 分支。Netlify 透過唯讀部署金鑰讀取倉庫，push / pull_request webhook 通知建置。
+- Git 自動部署來源：`baka2496/order-radar` 的 `codex/expo-go-sdk54` 分支。Netlify 透過唯讀部署金鑰讀取倉庫，push / pull_request webhook 通知建置。
+- GitHub 帳號或專案改名後，要同步修改 Netlify 的 repository 設定。名稱不符時，webhook 仍會回應 204，但不會建置。
 - `/api/health` 僅執行 `SELECT 1` 檢查資料庫連線，不回傳使用者資料。
 - Netlify 的使用額度與費用由 Netlify 帳號管理，與 ChatGPT 訂閱分開。
 

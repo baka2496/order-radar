@@ -33,3 +33,8 @@
 - 驗證：lint、production build、`npm test`（9/9）通過；新舊版在電腦與手機寬度逐頁比對文字與試算結果一致。
 - `next dev` 會自動在 `AGENTS.md` 加入給 AI 的規則區塊，本次未提交。
 - 注意：正式網站由 `codex/expo-go-sdk54` 分支部署，合併到 `main` 不會更新線上版本。
+
+## 2026-12-23 Netlify 自動部署修復
+- GitHub 帳號由 `baka9881` 改名為 `baka2496` 後，Netlify 的 repository 設定仍是舊名稱，推送不會觸發建置。已改為 `baka2496/order-radar`，分支、建置指令、部署金鑰與環境變數不變。
+- `mobile/app.json` 的 `owner: baka9881` 是 Expo 帳號，與 GitHub 無關，未更動。
+- 正式網站已更新為 Next.js 16.5.3，`/api/health` 回報資料庫正常。
