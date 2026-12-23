@@ -24,3 +24,12 @@
 ## 2026-12-23 README 筆數更正
 - README、`mobile/README.md` 與 GitHub 簡介的執法設備筆數由 1,849（2026-08-15 舊快照）改為 2,288，與 `mobile/assets/enforcement.json`（2026-08-26 快照）一致。
 - 新增 `tests/readme-facts.test.mjs`：README 筆數與快照檔不同時，`npm test` 會失敗。重跑 `npm run data:mobile` 後，請一併更新兩份 README 與 GitHub 簡介。
+
+## 2026-12-23 Next.js 安全性升級
+- `next`、`eslint-config-next` 由 16.4.2 升到 16.5.3。16.4.5 與 16.5.2 為安全性版本；其中 16.5.2 的 5 個高風險公告影響 16.0.0～16.5.1（含 16.4.2），但 `npm audit` 沒有列出，升級時請一併看 Next.js 的發行說明。
+- 網站執行時用到的 `zod`、`source-map-js`、`semver`、`baseline-browser-mapping` 一併更新到修正版。
+- `package.json` 新增 `overrides`：`@netlify/database` 的 `ws` 指定 `^8.23.0`。原因是 `@cloudflare/vite-plugin` 與 `miniflare` 把 `ws` 鎖在 8.18.0，資料庫套件會跟著用到舊版。日後移除或升級這兩個套件後，可拿掉這段。
+- `npm audit --omit=dev`：6 個有弱點的套件降為 0。開發工具仍有 27 個，主要來自舊 Workers 環境的 `vinext`、`vite`、`wrangler`、`@cloudflare/vite-plugin`，本次未動。
+- 驗證：lint、production build、`npm test`（9/9）通過；新舊版在電腦與手機寬度逐頁比對文字與試算結果一致。
+- `next dev` 會自動在 `AGENTS.md` 加入給 AI 的規則區塊，本次未提交。
+- 注意：正式網站由 `codex/expo-go-sdk54` 分支部署，合併到 `main` 不會更新線上版本。
